@@ -19,6 +19,7 @@ class CounterViewModel: ObservableObject {
 struct ParentView: View {
     
     @State private var tick = 0
+    @StateObject private var observedVM = CounterViewModel()
     
     var body: some View {
         
@@ -39,7 +40,8 @@ struct ParentView: View {
 
             Text("ObservedObject 예제")
                 .font(.headline)
-            ObservedObjectExample()
+//            ObservedObjectExample()
+            ObservedObjectExample(viewModel: observedVM)
         }
         .padding()
     }
@@ -66,7 +68,8 @@ struct StateObjectExample: View {
 // MARK: - ObservedObject 예제
 struct ObservedObjectExample: View {
     // 부모가 매번 새로 만드는 ViewModel
-    @ObservedObject var viewModel = CounterViewModel()
+//    @ObservedObject var viewModel = CounterViewModel()
+    @ObservedObject var viewModel: CounterViewModel
 
     var body: some View {
         VStack {
